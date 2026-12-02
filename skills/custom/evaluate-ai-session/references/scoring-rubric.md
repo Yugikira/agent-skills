@@ -58,7 +58,7 @@ Evaluates how clearly the student decomposes the problem, grounds context in rea
 - **2.0**: Pastes the assignment prompt or file with a vague one-line request (e.g., "make slides for this paper" or "solve this").
 - **1.0**: Zero context or decomposition; raw copy-paste demanding a finished artifact.
 
-*(Mega-prompt guard: If a single 800+ char highly templated prompt appears with minimal follow-up and references unattached upstream artifacts, do not award 4.6-5.0 automatically; cap conservatively based on verifiable framing and set `incomplete_evidence: true`.)*
+*(Mega-prompt guard: When a downstream log consists primarily of 800+ char templated prompts referencing unattached upstream artifacts with minimal follow-up critique, cap `D1` conservatively at `<= 4.4`, cap `D2` conservatively at `<= 3.2` unless live in-chat reasoning appears, hold `ICAP` at `Active` with `icap_confidence < 0.90` noting `Constructive` pending upstream verification, and set `incomplete_evidence: true`.)*
 
 ### Dimension 2: Cognitive Contribution & Reasoning (Student-Side Cognition)
 
@@ -133,6 +133,10 @@ Classify every on-task substantive student turn into exactly one primary intent 
 | `verification_critique` | Verification & Critique | Challenges claims, spots errors/hallucinations/口语化/logic gaps, audits diffs/tests, directs targeted bug or content fixes |
 | `direct_delegation` | Direct Delegation / Generation | Requests end-to-end generation of a full deliverable (slides, report, code, speech script) without personal attempt |
 | `mechanical_continuation` | Mechanical Continuation | Low-information prompts ("continue", "ok", "next", "proceed") |
+
+Intent tie-breakers:
+- `verification_critique` vs. `task_framing`: Once the AI has produced a draft, slide deck, or code artifact, student turns that point out flaws or direct targeted fixes, splits, deletions, or rewrites in response to that output are `verification_critique`; reserve `task_framing` for initial scoping, protocol setup, or new global constraints.
+- `task_framing` vs. `direct_delegation`: Spec-rich prompts supplying explicit structure, data whitelists, or anti-fabrication guardrails are `task_framing` even when requesting full generation; reserve `direct_delegation` for low-constraint "make X for me" requests.
 
 ---
 

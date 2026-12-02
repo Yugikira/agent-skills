@@ -21,7 +21,7 @@ python scripts/parse_session.py <log_or_dir>... --out-dir <out_dir> \
   [--harness auto|agy|claude_code|codex|pi|workbuddy|dsh|chatgpt|claude_web|generic]
 ```
 
-Done when the script exits `0`, prints `"status": "ok"`, and writes `<stem>_stats.json` and `<stem>_digest.md`.
+Passing multiple paths or a directory in one command stitches them into **one student or group portfolio**. For batch grading multiple students, run `parse_session.py` once per student or group. Done when each run exits `0`, prints `"status": "ok"`, and writes `<stem>_stats.json` and `<stem>_digest.md`.
 
 Read `<stem>_digest.md` (and `<stem>_stats.json` if needed) for all evaluation steps. Whenever a turn looks pivotal (suspected AI hallucination, disputed calculation, or critical pushback), inspect it in full on demand without loading the whole raw log:
 

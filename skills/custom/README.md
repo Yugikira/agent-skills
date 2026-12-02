@@ -8,4 +8,6 @@ Promoted domain skills live here after passing `scripts/verify_repo.py` and veri
 
 ## Standalone Skills
 
-None yet. Standalone skills that do not belong to a multi-skill domain group are listed here under `User-invoked` or `Model-invoked`.
+### Model-invoked
+
+- [evaluate-ai-session](evaluate-ai-session/SKILL.md) ([docs](../../docs/custom/evaluate-ai-session.md)): Zero-token parser and validated bilingual (en/zh) evaluator for grading student AI process portfolios across AGY, Claude Code, Codex, Pi, WorkBuddy, and web exports.

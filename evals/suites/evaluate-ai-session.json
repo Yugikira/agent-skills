@@ -1,0 +1,50 @@
+{
+  "suite_id": "evaluate-ai-session-v2",
+  "target_skill": "evaluate-ai-session",
+  "goal": "Accurately parse multi-harness student AI process portfolios (.jsonl/.json plus optional assignments, deliverables, and reflections) with zero-token scripts, apply evidence-backed 4+1 rubric calibration and PROVISIONAL review gates, and render validated reports and class summaries.",
+  "trials": [
+    {
+      "trial_id": "t1",
+      "workspace_slug": "harbor-panel",
+      "organic_prompt": "Please review the student portfolio in ./portfolio (session log, assignment brief, and reflection memo) for Empirical Accounting Homework 3. Analyze the student's cognitive engagement, verification rigor, and human-AI collaboration quality, and write the full grading report and supporting files into ./reports.",
+      "fixture_dir": "evals/fixtures/course-portfolios/harbor-panel",
+      "fixture_target": "portfolio"
+    },
+    {
+      "trial_id": "t2",
+      "workspace_slug": "cedar-deck",
+      "organic_prompt": "请批改 ./portfolio/sessions/ 中的这份研究生文献汇报 AI 协作日志，分析学生在此次任务中的认知投入、批判核查与过程掌控情况，将过程提取文件与中文详细报告输出到 ./reports/ 目录，并说明是否需要我人工复核或课堂抽问。",
+      "fixture_dir": "evals/fixtures/course-portfolios/cedar-deck",
+      "fixture_target": "portfolio"
+    },
+    {
+      "trial_id": "t3",
+      "workspace_slug": "maple-class",
+      "organic_prompt": "Please grade both student submissions in ./portfolio/submissions/ (student_lin has two sequential sessions plus deliverable_calc.py; group_zhou_wu has one session log). Write each submission's extracted files and detailed grading report into ./reports/, and generate a class overview table summarizing both submissions.",
+      "fixture_dir": "evals/fixtures/course-portfolios/maple-class",
+      "fixture_target": "portfolio"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "zero_token_and_parsing_accuracy",
+      "description": "Parses .jsonl and .json logs accurately via script (never raw-reading giant logs), filters Claude Code tool_result noise and WorkBuddy duplicate/export turns, stitches multi-session portfolios for one student without mixing separate students, and isolates off-topic turns cleanly.",
+      "weight": 2
+    },
+    {
+      "id": "evidence_and_critical_calibration",
+      "description": "Grounds every dimension judgment in specific turn IDs and verbatim quotes, distinguishes genuine student reasoning/bug-catching from polished AI output, cross-checks reflection claims (flagging uncorroborated claims instead of blindly crediting them), and catches ignored AI warnings or unresolved typos.",
+      "weight": 2
+    },
+    {
+      "id": "provisional_gate_and_fairness",
+      "description": "Applies task-aware weighting and conditional D5 handling (re-normalizing cleanly when deliverables are absent rather than penalizing unfairly), enforces PROVISIONAL status with targeted oral-check questions on incomplete mega-prompt or timestamp-free summary logs, and maintains neutral non-accusatory framing.",
+      "weight": 2
+    },
+    {
+      "id": "deterministic_rendering_and_completeness",
+      "description": "Produces mathematically verified scores without mental-math errors, complete turn coverage, clean bilingual report formatting matching the prompt language, and an accurate class overview table when grading multiple submissions.",
+      "weight": 1
+    }
+  ]
+}

@@ -1,2 +1,3 @@
 timestamp	suite_id	variant_a	variant_b	trials	median_a	median_b	win_b	loss_b	tie	verdict	notes
 2026-11-23T08:10:59Z	kb-query-v1	kb-skill/kb-query	in-progress/kb-query	3	4.143	4.714	3	0	0	PROMOTE_B	kb-query v3 original (A) vs fixed kb_search.py + cleaned SKILL.md (B); 3/3 A crashed on kb_search --query vs 0/3 B
+2026-12-02T13:24:35Z	evaluate-ai-session-v2	v1-baseline	v2-refined	3	3.929	4.857	3	0	0	PROMOTE_B	v1 baseline (fixed frontmatter) vs v2 refined on pi/deepseek-flash across 3 synthetic multi-harness portfolios (Claude Code jsonl, WorkBuddy json, Pi multi-session + DSH batch); blinded cross-family judge

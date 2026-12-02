@@ -54,6 +54,7 @@ See [docs/README.md](docs/README.md) for the progressive-disclosure documentatio
 ### Meta & Standalone Skills (Model-invoked)
 
 - [writing-for-agents](skills/meta/writing-for-agents/SKILL.md): Reference for authoring and pruning any agent-facing file (`SKILL.md`, `AGENTS.md`, specs, prompts) using context pointers, progressive disclosure, leading words, and the no-op test.
+- [evaluate-ai-session](skills/custom/evaluate-ai-session/SKILL.md) ([docs](docs/custom/evaluate-ai-session.md)): Zero-token parser and validated bilingual (en/zh) evaluator for grading student AI process portfolios across AGY, Claude Code, Codex, Pi, WorkBuddy, and web exports.
 
 ## Architecture & Workflow
 

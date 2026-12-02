@@ -8,4 +8,4 @@ Promoted domain skills for deployment into target project workspaces via `script
 
 ## Standalone Skills
 
-None yet. Standalone skills that do not belong to a multi-skill domain group are listed here.
+- [evaluate-ai-session](evaluate-ai-session.md) ([SKILL.md](../../skills/custom/evaluate-ai-session/SKILL.md)): Zero-token parser and validated bilingual (en/zh) evaluator for grading student AI process portfolios across AGY, Claude Code, Codex, Pi, WorkBuddy, and web exports. Install: `python3 scripts/install_skills.py install --skills evaluate-ai-session --workspace <project-dir>`.
